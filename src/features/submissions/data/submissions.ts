@@ -1,0 +1,15 @@
+import type { Submission } from "@/src/features/submissions/types/submission";
+
+/** Submission history for the signed-in user, newest first. */
+export const SUBMISSIONS: Submission[] = [
+  { id: "s-8421", username: "parashar_deb", problemSlug: "trapping-rain-water", problemId: "0014", problemTitle: "Trapping Rain Water", verdict: "time_limit", language: "python", runtimeMs: null, memoryKb: 24576, submittedAt: "2026-08-29T13:52:00Z", testsPassed: 47, testsTotal: 62, failedCase: "case 48 (n = 20000)" },
+  { id: "s-8418", username: "parashar_deb", problemSlug: "number-of-islands", problemId: "0008", problemTitle: "Number of Islands", verdict: "accepted", language: "cpp", runtimeMs: 42, memoryKb: 15360, submittedAt: "2026-08-29T11:04:00Z", testsPassed: 49, testsTotal: 49 },
+  { id: "s-8410", username: "parashar_deb", problemSlug: "longest-unique-substring", problemId: "0009", problemTitle: "Longest Substring Without Repeating Characters", verdict: "wrong_answer", language: "cpp", runtimeMs: 8, memoryKb: 9216, submittedAt: "2026-08-28T19:31:00Z", testsPassed: 31, testsTotal: 58, failedCase: 'case 32 (s = "pwwkew")' },
+  { id: "s-8402", username: "parashar_deb", problemSlug: "course-schedule", problemId: "0007", problemTitle: "Course Schedule", verdict: "accepted", language: "cpp", runtimeMs: 31, memoryKb: 18432, submittedAt: "2026-08-28T16:12:00Z", testsPassed: 52, testsTotal: 52 },
+  { id: "s-8397", username: "parashar_deb", problemSlug: "lru-cache", problemId: "0006", problemTitle: "LRU Cache", verdict: "runtime_error", language: "java", runtimeMs: null, memoryKb: null, submittedAt: "2026-08-28T09:47:00Z", testsPassed: 12, testsTotal: 40, failedCase: "case 13 (capacity = 1)" },
+  { id: "s-8390", username: "parashar_deb", problemSlug: "merge-intervals", problemId: "0005", problemTitle: "Merge Intervals", verdict: "accepted", language: "python", runtimeMs: 96, memoryKb: 21504, submittedAt: "2026-08-27T21:08:00Z", testsPassed: 44, testsTotal: 44 },
+  { id: "s-8381", username: "parashar_deb", problemSlug: "binary-search", problemId: "0004", problemTitle: "Binary Search", verdict: "compile_error", language: "cpp", runtimeMs: null, memoryKb: null, submittedAt: "2026-08-27T15:20:00Z", testsPassed: 0, testsTotal: 38 },
+  { id: "s-8375", username: "parashar_deb", problemSlug: "valid-parentheses", problemId: "0003", problemTitle: "Valid Parentheses", verdict: "accepted", language: "javascript", runtimeMs: 64, memoryKb: 44032, submittedAt: "2026-08-26T18:02:00Z", testsPassed: 91, testsTotal: 91 },
+  { id: "s-8362", username: "parashar_deb", problemSlug: "reverse-linked-list", problemId: "0002", problemTitle: "Reverse Linked List", verdict: "accepted", language: "cpp", runtimeMs: 4, memoryKb: 8192, submittedAt: "2026-08-25T20:44:00Z", testsPassed: 28, testsTotal: 28 },
+  { id: "s-8350", username: "parashar_deb", problemSlug: "two-sum", problemId: "0001", problemTitle: "Two Sum", verdict: "accepted", language: "cpp", runtimeMs: 6, memoryKb: 10240, submittedAt: "2026-08-24T12:15:00Z", testsPassed: 63, testsTotal: 63 },
+];
