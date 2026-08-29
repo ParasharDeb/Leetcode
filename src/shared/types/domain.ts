@@ -19,6 +19,7 @@ export type Tone = "green" | "cyan" | "amber" | "red" | "neutral";
 export interface SessionUser {
   username: string;
   displayName: string;
+  email: string;
   college: string;
   host: string;
   rating: number;

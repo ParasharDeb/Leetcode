@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { runCommand } from "@/src/shell/terminal/commands";
 import type { TerminalLine } from "@/src/shell/terminal/types";
+import type { SessionUser } from "@/src/shared/types/domain";
 
 const BANNER: TerminalLine[] = [
   { id: "banner-0", kind: "muted", text: "CodeTerm shell 0.4.1 — type `help` for commands" },
@@ -17,7 +18,7 @@ interface TerminalState {
   resetRecall: () => void;
 }
 
-export function useTerminal(username: string): TerminalState {
+export function useTerminal(user: SessionUser): TerminalState {
   const router = useRouter();
   const [lines, setLines] = useState<TerminalLine[]>(BANNER);
   const [history, setHistory] = useState<string[]>([]);
@@ -44,7 +45,7 @@ export function useTerminal(username: string): TerminalState {
 
       let cleared = false;
       const result = runCommand(trimmed, {
-        username,
+        user,
         navigate: (href) => router.push(href),
         clear: () => {
           cleared = true;
@@ -54,7 +55,7 @@ export function useTerminal(username: string): TerminalState {
       const produced = result.lines.map((line) => ({ ...line, id: nextId() }));
       setLines((current) => (cleared ? [] : [...current, echo, ...produced]));
     },
-    [nextId, router, username],
+    [nextId, router, user],
   );
 
   /** Walks command history; -1 is older, 1 is newer. */

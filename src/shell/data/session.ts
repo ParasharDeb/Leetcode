@@ -1,9 +1,13 @@
 import type { SessionUser } from "@/src/shared/types/domain";
 
-/** The signed-in user. Replaced by the auth service once it exists. */
+/**
+ * Fallback session shape. Identity is replaced by the real Better Auth user in
+ * `SessionProvider`; the ranking figures below are still mock data.
+ */
 export const CURRENT_USER: SessionUser = {
   username: "parashar_deb",
   displayName: "Parashar Deb",
+  email: "parashar_deb@codeterm.dev",
   college: "IIIT Guwahati",
   host: "codeterm",
   rating: 1487,

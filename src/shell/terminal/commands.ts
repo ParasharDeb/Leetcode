@@ -1,4 +1,4 @@
-import { CURRENT_USER, SERVICES } from "@/src/shell/data/session";
+import { SERVICES } from "@/src/shell/data/session";
 import type { CommandContext, CommandResult, TerminalLine } from "@/src/shell/terminal/types";
 
 type Line = Omit<TerminalLine, "id">;
@@ -51,18 +51,19 @@ const COMMANDS: CommandSpec[] = [
     name: "whoami",
     usage: "whoami",
     summary: "print the active session identity",
-    run: () => [
-      { kind: "output", text: `${CURRENT_USER.username} — ${CURRENT_USER.displayName}` },
-      { kind: "muted", text: `college   ${CURRENT_USER.college}` },
-      { kind: "muted", text: `rating    ${CURRENT_USER.rating}` },
-      { kind: "muted", text: `rank      #${CURRENT_USER.collegeRank} (college)` },
+    run: (_args, context) => [
+      { kind: "output", text: `${context.user.username} — ${context.user.displayName}` },
+      { kind: "muted", text: `email     ${context.user.email}` },
+      { kind: "muted", text: `college   ${context.user.college}` },
+      { kind: "muted", text: `rating    ${context.user.rating}` },
+      { kind: "muted", text: `rank      #${context.user.collegeRank} (college)` },
     ],
   },
   {
     name: "status",
     usage: "status",
     summary: "show service and session status",
-    run: () => [
+    run: (_args, context) => [
       { kind: "output", text: "SERVICE         STATE   DETAIL" },
       ...SERVICES.map((service) => ({
         kind: "muted" as const,
@@ -70,7 +71,7 @@ const COMMANDS: CommandSpec[] = [
       })),
       {
         kind: "success",
-        text: `solved ${CURRENT_USER.solved} · streak ${CURRENT_USER.streakDays}d`,
+        text: `solved ${context.user.solved} · streak ${context.user.streakDays}d`,
       },
     ],
   },
@@ -79,7 +80,7 @@ const COMMANDS: CommandSpec[] = [
     usage: "profile [user]",
     summary: "open a profile",
     run: (args, context) =>
-      navigateTo("profile", `/profile/${args[0] ?? context.username}`, context),
+      navigateTo("profile", `/profile/${args[0] ?? context.user.username}`, context),
   },
   {
     name: "open",

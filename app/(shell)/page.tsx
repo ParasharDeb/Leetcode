@@ -21,10 +21,7 @@ export default function DashboardPage() {
 
   return (
     <PageShell>
-      <SessionBanner
-        user={CURRENT_USER}
-        motd={buildMotd(CURRENT_USER, unsolved, live ? live.name : null)}
-      />
+      <SessionBanner motd={buildMotd(CURRENT_USER, unsolved, live ? live.name : null)} />
 
       <StatStrip
         user={CURRENT_USER}

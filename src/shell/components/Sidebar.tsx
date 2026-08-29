@@ -5,12 +5,13 @@ import { BrandMark } from "@/src/shell/components/BrandMark";
 import { SessionCard } from "@/src/shell/components/SessionCard";
 import { SidebarNav } from "@/src/shell/components/SidebarNav";
 import { SystemServices } from "@/src/shell/components/SystemServices";
-import { CURRENT_USER } from "@/src/shell/data/session";
+import { useSessionUser } from "@/src/shell/session/SessionProvider";
 import { PRIMARY_NAV, SYSTEM_NAV } from "@/src/shell/navigation/routes";
 
 /** Persistent left rail. Hidden below `lg`, where MobileNav takes over. */
 export function Sidebar() {
   const pathname = usePathname();
+  const { user } = useSessionUser();
 
   return (
     <aside className="hidden w-56 shrink-0 flex-col border-r border-line bg-surface lg:flex">
@@ -27,7 +28,7 @@ export function Sidebar() {
         <SystemServices className="mt-4" />
       </div>
 
-      <SessionCard user={CURRENT_USER} />
+      <SessionCard user={user} />
     </aside>
   );
 }

@@ -1,5 +1,4 @@
 import { TerminalPrompt } from "@/src/shell/components/TerminalPrompt";
-import { CURRENT_USER } from "@/src/shell/data/session";
 import type { LineKind, TerminalLine } from "@/src/shell/terminal/types";
 
 const KIND_CLASS: Record<LineKind, string> = {
@@ -12,9 +11,11 @@ const KIND_CLASS: Record<LineKind, string> = {
 
 interface TerminalOutputProps {
   lines: TerminalLine[];
+  user: string;
+  host: string;
 }
 
-export function TerminalOutput({ lines }: TerminalOutputProps) {
+export function TerminalOutput({ lines, user, host }: TerminalOutputProps) {
   return (
     <div className="flex flex-col gap-px text-[12px] leading-[1.5]">
       {lines.map((line) => {
@@ -22,8 +23,8 @@ export function TerminalOutput({ lines }: TerminalOutputProps) {
           return (
             <p key={line.id} className="text-ink">
               <TerminalPrompt
-                user={CURRENT_USER.username}
-                host={CURRENT_USER.host}
+                user={user}
+                host={host}
                 path={line.path ?? "~"}
               />{" "}
               {line.text}

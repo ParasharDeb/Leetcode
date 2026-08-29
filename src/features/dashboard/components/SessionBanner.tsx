@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { TerminalPrompt } from "@/src/shell/components/TerminalPrompt";
-import type { SessionUser } from "@/src/shared/types/domain";
+import { SessionPrompt } from "@/src/shell/session/SessionPrompt";
 
 interface SessionBannerProps {
-  user: SessionUser;
   /** Lines printed under the banner, like a message of the day. */
   motd: string[];
 }
 
 /** The first thing you see: a login banner that states what CodeTerm is. */
-export function SessionBanner({ user, motd }: SessionBannerProps) {
+export function SessionBanner({ motd }: SessionBannerProps) {
   return (
     <section className="border border-line bg-surface px-4 py-5">
       <p className="text-[20px] tracking-[0.24em] text-ink sm:text-[26px]">
@@ -26,7 +24,7 @@ export function SessionBanner({ user, motd }: SessionBannerProps) {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px]">
-        <TerminalPrompt user={user.username} host={user.host} path="~" />
+        <SessionPrompt path="~" />
         <Link href="/problems" className="text-term hover:underline">
           solve
         </Link>

@@ -1,3 +1,5 @@
+import type { SessionUser } from "@/src/shared/types/domain";
+
 export type LineKind = "command" | "output" | "muted" | "error" | "success";
 
 export interface TerminalLine {
@@ -9,7 +11,7 @@ export interface TerminalLine {
 }
 
 export interface CommandContext {
-  username: string;
+  user: SessionUser;
   /** Navigates the application. Terminal commands drive real routing. */
   navigate: (href: string) => void;
   clear: () => void;

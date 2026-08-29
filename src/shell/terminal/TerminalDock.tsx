@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CURRENT_USER } from "@/src/shell/data/session";
+import { useSessionUser } from "@/src/shell/session/SessionProvider";
 import { resolvePath } from "@/src/shell/navigation/routes";
 import { TerminalInput } from "@/src/shell/terminal/TerminalInput";
 import { TerminalOutput } from "@/src/shell/terminal/TerminalOutput";
@@ -15,7 +15,8 @@ export function TerminalDock() {
   const { isOpen, close } = useTerminalDock();
   const pathname = usePathname();
   const path = resolvePath(pathname);
-  const { lines, execute, recall, resetRecall } = useTerminal(CURRENT_USER.username);
+  const { user } = useSessionUser();
+  const { lines, execute, recall, resetRecall } = useTerminal(user);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,12 +52,12 @@ export function TerminalDock() {
         ref={scrollRef}
         className="flex-1 overflow-y-auto px-3 py-2"
       >
-        <TerminalOutput lines={lines} />
+        <TerminalOutput lines={lines} user={user.username} host={user.host} />
         <div className="mt-1">
           <TerminalInput
             autoFocus
-            user={CURRENT_USER.username}
-            host={CURRENT_USER.host}
+            user={user.username}
+            host={user.host}
             path={path}
             onSubmit={(value) => execute(value, path)}
             onRecall={recall}

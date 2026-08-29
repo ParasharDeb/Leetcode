@@ -4,13 +4,14 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { SessionCard } from "@/src/shell/components/SessionCard";
 import { SidebarNav } from "@/src/shell/components/SidebarNav";
-import { CURRENT_USER } from "@/src/shell/data/session";
+import { useSessionUser } from "@/src/shell/session/SessionProvider";
 import { PRIMARY_NAV, SYSTEM_NAV } from "@/src/shell/navigation/routes";
 
 /** Drawer navigation for tablet and phone widths. */
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { user } = useSessionUser();
 
   return (
     <div className="lg:hidden">
@@ -40,7 +41,7 @@ export function MobileNav() {
             pathname={pathname}
             onNavigate={() => setIsOpen(false)}
           />
-          <SessionCard user={CURRENT_USER} />
+          <SessionCard user={user} />
         </div>
       ) : null}
     </div>
