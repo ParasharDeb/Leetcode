@@ -11,9 +11,6 @@ import { useSolutionRunner } from "@/src/features/problems/hooks/useSolutionRunn
 import { starterCode } from "@/src/features/problems/lib/starterCode";
 import type { AttemptSummary, ProblemDetail, TestCase } from "@/src/features/problems/types/problem";
 
-/** Hidden tests a submission would run, scaled off the published samples. */
-const HIDDEN_TEST_MULTIPLIER = 14;
-
 interface ProblemWorkspaceProps {
   problem: ProblemDetail;
   tests: TestCase[];
@@ -26,16 +23,10 @@ export function ProblemWorkspace({ problem, tests, attempts }: ProblemWorkspaceP
   const [code, setCode] = useState(() => starterCode(problem, "cpp"));
 
   const starter = useMemo(() => starterCode(problem, language), [problem, language]);
-  const hiddenTests = Math.max(tests.length * HIDDEN_TEST_MULTIPLIER, 12);
   const fileName = `solution.${languageExtension(language)}`;
 
-  const runner = useSolutionRunner({
-    code,
-    starter,
-    tests,
-    problemId: problem.id,
-    hiddenTests,
-  });
+  // The slug, not the archive id: it is what the API keys problems on.
+  const runner = useSolutionRunner({ code, language, problemSlug: problem.slug });
 
   function changeLanguage(next: LanguageId) {
     setLanguage(next);
@@ -75,6 +66,7 @@ export function ProblemWorkspace({ problem, tests, attempts }: ProblemWorkspaceP
           tests={tests}
           phase={runner.phase}
           outcome={runner.outcome}
+          error={runner.error}
           tab={resultTab}
           onTabChange={setResultTab}
         />

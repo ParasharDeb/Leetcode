@@ -2,13 +2,21 @@
 
 export type Difficulty = "easy" | "medium" | "hard";
 
-/** Judge verdicts, using the platform's short codes. */
+/**
+ * Judge verdicts, using the platform's short codes. These mirror the Verdict
+ * enum in the database; the mapping between the two lives in
+ * `src/features/problems/lib/judgeClient.ts`.
+ */
 export type Verdict =
   | "accepted"
   | "wrong_answer"
   | "time_limit"
+  | "memory_limit"
+  | "output_limit"
   | "runtime_error"
   | "compile_error"
+  | "internal_error"
+  | "skipped"
   | "pending";
 
 export type LanguageId = "cpp" | "python" | "javascript" | "java";

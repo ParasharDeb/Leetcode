@@ -1,24 +1,35 @@
 import { formatMemory, formatRuntime } from "@/src/shared/lib/format";
 import { verdictCode, verdictLabel, verdictTone } from "@/src/shared/lib/verdict";
 import { StatusTag } from "@/src/ui/StatusTag";
-import type { RunOutcome } from "@/src/features/problems/lib/simulateJudge";
+import { CaseResultList } from "@/src/features/problems/components/workspace/CaseResultList";
+import type { RunOutcome } from "@/src/features/problems/lib/judgeClient";
 
 interface RunResultProps {
   phase: "idle" | "running";
   outcome: RunOutcome | null;
+  error: string | null;
 }
 
-export function RunResult({ phase, outcome }: RunResultProps) {
-  if (phase === "running") {
+export function RunResult({ phase, outcome, error }: RunResultProps) {
+  if (error) {
     return (
-      <div role="status" className="px-3 py-3 text-[12px] text-ink-faint">
-        <p>$ dispatching to judge…</p>
-        <p>$ waiting for worker…</p>
+      <div role="alert" className="px-3 py-3 text-[12px]">
+        <StatusTag label="ERR" tone="red" />
+        <p className="mt-2 text-ink">{error}</p>
       </div>
     );
   }
 
+  // Cases stream in while the run is still going, so there is something to show
+  // long before a final verdict arrives.
   if (!outcome) {
+    if (phase === "running") {
+      return (
+        <div role="status" className="px-3 py-3 text-[12px] text-ink-faint">
+          <p>$ dispatching to judge…</p>
+        </div>
+      );
+    }
     return (
       <div className="px-3 py-3 text-[12px] text-ink-faint">
         <p>No run yet.</p>
@@ -42,6 +53,8 @@ export function RunResult({ phase, outcome }: RunResultProps) {
       <pre className="mt-3 whitespace-pre-wrap text-ink-dim">
         {outcome.log.map((line) => `$ ${line}`).join("\n")}
       </pre>
+
+      <CaseResultList cases={outcome.cases} />
     </div>
   );
 }
